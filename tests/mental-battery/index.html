@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1133">
+<title>测你的精神状态 · 趣味测试</title>
+<meta name="description" content="12 道题，看看你今天的心理电量｜AI 生成趣味测试，仅供娱乐">
+<meta property="og:title" content="测你的精神状态">
+<meta property="og:description" content="12 道题，看看你今天的心理电量｜12 道题，约 1 分钟，测完即可看结果">
+<style>
+:root{
+  --bg:#1b1133; --bg2:#3a2266; --card:#fbf8ff; --ink:#21153d; --sub:#65558a;
+  --accent:#b592ff; --accent2:#ffc6e8; --on-accent:#1f1140; --glow:rgba(181,146,255,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:radial-gradient(120% 80% at 50% -10%, var(--bg2) 0%, var(--bg) 62%) fixed, var(--bg);
+  color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+body::before{width:260px;height:260px;background:var(--accent);top:-90px;left:-80px;animation:float1 9s ease-in-out infinite}
+body::after{width:300px;height:300px;background:var(--accent2);bottom:-120px;right:-110px;animation:float2 11s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,18px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,-16px)}}
+.wrap{width:100%;max-width:430px;position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.62);letter-spacing:.08em;padding:2px 4px 0}
+.top a{color:rgba(255,255,255,.62);text-decoration:none}
+.card{background:var(--card);color:var(--ink);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);margin-top:18px;position:relative;overflow:hidden}
+.card.pop{animation:pop .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.06);color:var(--sub);font-size:12px;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.badge b{color:var(--ink);font-weight:600}
+.start-emoji{font-size:58px;line-height:1;margin:18px 0 10px}
+h1{font-size:30px;line-height:1.22;margin:0 0 10px;letter-spacing:-.01em;font-weight:800}
+.sub{font-size:15px;line-height:1.65;color:var(--sub);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.055);color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:17px 18px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);box-shadow:0 12px 26px -10px var(--glow);transition:transform .12s ease, filter .12s ease;-webkit-user-select:none;user-select:none}
+.btn:active{transform:scale(.975);filter:brightness(.96)}
+.btn.ghost{background:rgba(0,0,0,.055);color:var(--ink);box-shadow:none;font-size:15px;padding:14px}
+.btn+.btn{margin-top:10px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.qmeta b{color:var(--ink);font-size:15px}
+.bar{height:8px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden;margin-bottom:22px}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .28s cubic-bezier(.3,.8,.3,1)}
+.qtitle{font-size:22px;line-height:1.45;margin:0 0 18px;font-weight:800;letter-spacing:-.005em;min-height:64px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid rgba(0,0,0,.09);background:#fff;color:var(--ink);border-radius:16px;padding:15px 14px;font-size:16px;line-height:1.4;font-family:inherit;font-weight:500;cursor:pointer;margin-bottom:10px;transition:transform .12s ease, border-color .12s ease, background .12s ease}
+.opt:active{transform:scale(.985);border-color:var(--accent);background:#fffdf5}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,.055);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--sub)}
+.opt.sel{border-color:var(--accent);background:linear-gradient(0deg,rgba(0,0,0,.02),rgba(0,0,0,.02))}
+.result-head{text-align:center;padding:6px 0 4px}
+.result-head .lead{font-size:13px;letter-spacing:.22em;color:var(--sub);margin-bottom:8px}
+.result-emoji{font-size:64px;line-height:1;margin:8px 0 4px;animation:pop .4s cubic-bezier(.2,.9,.3,1.25)}
+.result-name{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink);word-break:break-word}
+.result-tag{display:inline-block;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);margin:2px 0 16px}
+.result-desc{text-align:left;font-size:15.5px;line-height:1.8;color:var(--ink);background:rgba(0,0,0,.04);border-radius:16px;padding:15px 16px;margin:0 0 16px}
+.share-box{border:1.5px dashed rgba(0,0,0,.16);border-radius:16px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;background:#fff}
+.share-box span{font-size:13.5px;line-height:1.5;color:var(--sub);text-align:left;word-break:break-all}
+.share-box button{flex:none;border:0;border-radius:11px;padding:9px 13px;font-size:13px;font-weight:700;font-family:inherit;background:var(--ink);color:#fff;cursor:pointer}
+.disclaim{font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.55);margin:16px 6px 0;text-align:center}
+.disclaim.in{color:var(--sub);margin:4px 0 0;text-align:left}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:360px){h1{font-size:26px}.qtitle{font-size:20px}.result-name{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>趣味测试 · 仅供娱乐</span><a href="../">全部测试 →</a></div>
+
+  <section class="card" id="s-start">
+    <span class="badge">✨ AI 生成 · <b>仅供娱乐</b></span>
+    <div class="start-emoji">😱</div>
+    <h1>测你的精神状态</h1>
+    <p class="sub">12 道题，看看你今天的心理电量</p>
+    <div class="chips"><span class="chip">12 道题</span><span class="chip">约 1 分钟</span><span class="chip">测完即出结果</span></div>
+    <button class="btn" id="btn-start">开始测试 →</button>
+    <p class="disclaim in">本测试由 AI 生成，仅作娱乐，不是专业心理、情感或职业测评。</p>
+  </section>
+
+  <section class="card" id="s-quiz" style="display:none">
+    <div class="qmeta"><span>第 <b id="q-no">1</b> / 12 题</span><span id="q-remain"></span></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <h2 class="qtitle" id="q-title"></h2>
+    <div id="q-opts"></div>
+  </section>
+
+  <section class="card" id="s-result" style="display:none">
+    <div class="result-head">
+      <div class="lead">你 的 结 果</div>
+      <div class="result-emoji" id="r-emoji"></div>
+      <h2 class="result-name" id="r-name"></h2>
+      <div class="result-tag" id="r-tag"></div>
+    </div>
+    <p class="result-desc" id="r-desc"></p>
+    <div class="share-box"><span id="r-share"></span><button id="btn-copy" type="button">复制</button></div>
+    <button class="btn" id="btn-again">再测一次</button>
+    <button class="btn ghost" id="btn-all">看看其他测试 →</button>
+    <p class="disclaim in">本测试由 AI 生成，仅作娱乐，不是专业心理、情感或职业测评，结果不构成任何建议。</p>
+  </section>
+
+  <p class="disclaim">© 2026 趣味测试合集 · 结果仅供娱乐 · AI 生成</p>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const DATA = {"title": "测你的精神状态", "subtitle": "12 道题，看看你今天的心理电量", "results": [{"id": "r1", "name": "表面平静内心尖叫", "tag": "情绪藏在礼貌外壳里", "desc": "外表稳稳当当，内心已经上演八百集大戏。小事容易在脑内反复回放，偶尔需要给自己留一点安静放空的时间。", "share": "表面淡定，内心已开演唱会"}, {"id": "r2", "name": "已读乱回艺术家", "tag": "脑洞跑赢打字速度", "desc": "消息看了，思路也飞了。回复常常跳出常规路线，不是故意敷衍，只是大脑总在别处开启新的奇妙剧情。", "share": "已读不乱回，灵魂在乱飞"}, {"id": "r3", "name": "间歇性亢奋选手", "tag": "热情说来就来", "desc": "状态像随机刷新的电量条，突然想把计划全部完成，也会突然只想躺着。起伏很正常，开心时尽情投入就好。", "share": "上一秒燃，下一秒躺平"}, {"id": "r4", "name": "低电量待机中", "tag": "需要慢充的日常选手", "desc": "今天的能量偏低，适合减少硬撑和额外安排。不必强迫自己时刻紧绷，好好吃饭、休息，就是很重要的任务。", "share": "电量不足，开启省电模式"}, {"id": "r5", "name": "佛系松弛大师", "tag": "随缘但不摆烂", "desc": "遇到变化先深呼吸，能解决就解决，解决不了先放一放。你懂得给生活留白，也能在普通日常里找到舒服的节奏。", "share": "万事随缘，快乐优先"}, {"id": "r6", "name": "深夜 emo 诗人", "tag": "夜晚自带灵感滤镜", "desc": "白天忙着处理琐事，夜里容易被回忆和小感慨击中。情绪来得很细腻，写几句、听首歌，再把温柔留给自己。", "share": "白天正常，夜晚开始写诗"}, {"id": "r7", "name": "反内耗先锋", "tag": "拒绝在脑内反复加戏", "desc": "你会及时喊停过度猜测，把注意力拉回当下。事情没做好也不等于人不好，先行动、再调整，不让想象困住自己。", "share": "停止脑补，快乐重启"}, {"id": "r8", "name": "人形弹幕机", "tag": "走到哪里都有实时吐槽", "desc": "看到有趣的事总想立刻分享，脑内弹幕密集，反应快、梗也多。你的鲜活表达，总能给身边的人带来轻松和笑声。", "share": "脑内弹幕，随时上线"}], "questions": [{"q": "早上闹钟响了三遍，你的第一反应是？", "options": [{"t": "闭眼摸索手机", "r": "r4"}, {"t": "冷静按掉再躺会", "r": "r6"}, {"t": "突然弹起规划全天", "r": "r3"}, {"t": "脑内开始疯狂吐槽", "r": "r7"}]}, {"q": "微信群突然弹出几十条消息，你会？", "options": [{"t": "先看一眼再决定", "r": "r5"}, {"t": "已读，回复却跑偏", "r": "r2"}, {"t": "表面平静内心慌乱", "r": "r4"}, {"t": "立刻接梗活跃气氛", "r": "r3"}]}, {"q": "外卖迟到半小时，你更可能怎么做？", "options": [{"t": "耐心等，先吃零食", "r": "r5"}, {"t": "脑补各种剧情", "r": "r1"}, {"t": "气到立刻想投诉", "r": "r3"}, {"t": "顺手编个段子发群", "r": "r8"}]}, {"q": "周末没有任何安排，你打算？", "options": [{"t": "彻底躺平充电", "r": "r4"}, {"t": "临时出门探索新地方", "r": "r3"}, {"t": "写点东西记录心情", "r": "r6"}, {"t": "边刷手机边脑洞大开", "r": "r2"}]}, {"q": "突然觉得自己什么都没做好，你会？", "options": [{"t": "停止比较，先做小事", "r": "r7"}, {"t": "安静发呆，慢慢消化", "r": "r1"}, {"t": "翻旧照片感慨一番", "r": "r6"}, {"t": "告诉自己先休息再说", "r": "r4"}]}, {"q": "深夜刷手机，最容易被什么吸引？", "options": [{"t": "别人的生活故事", "r": "r6"}, {"t": "离谱又好笑的梗", "r": "r8"}, {"t": "突然冒出的新点子", "r": "r2"}, {"t": "提醒自己该睡觉了", "r": "r5"}]}, {"q": "朋友说 “我没事”，你通常怎么接？", "options": [{"t": "默默陪在旁边", "r": "r1"}, {"t": "直接追问真实想法", "r": "r7"}, {"t": "讲个笑话转移注意", "r": "r8"}, {"t": "给对方留足空间", "r": "r5"}]}, {"q": "临时接到一个复杂任务，你的状态是？", "options": [{"t": "先列步骤再动手", "r": "r7"}, {"t": "灵感来了就猛冲", "r": "r3"}, {"t": "表面答应，内心紧张", "r": "r1"}, {"t": "边做边冒出新想法", "r": "r2"}]}, {"q": "连续忙了一整天，晚上你会？", "options": [{"t": "瘫在沙发上不动", "r": "r4"}, {"t": "复盘今天的小遗憾", "r": "r6"}, {"t": "奖励自己一顿好吃的", "r": "r3"}, {"t": "把趣事分享给朋友", "r": "r8"}]}, {"q": "计划被意外打乱，你第一句话可能是？", "options": [{"t": "“行，那就换个办法”", "r": "r5"}, {"t": "“等等，我先捋捋”", "r": "r1"}, {"t": "“没事，我重新安排”", "r": "r7"}, {"t": "“这剧情也太离谱了”", "r": "r8"}]}, {"q": "和别人聊天时，你经常出现哪种情况？", "options": [{"t": "听着听着开始走神", "r": "r2"}, {"t": "想到什么就直接说", "r": "r8"}, {"t": "认真斟酌每句话", "r": "r1"}, {"t": "不强行接话，顺其自然", "r": "r5"}]}, {"q": "如果今天只能给自己一个关键词，你选？", "options": [{"t": "充电", "r": "r4"}, {"t": "灵感", "r": "r2"}, {"t": "清醒", "r": "r7"}, {"t": "温柔", "r": "r6"}]}]};
+const EMOJI = ["😱", "📱", "🚀", "🪫", "🍃", "🌙", "🛡️", "💬"];
+const $ = (id) => document.getElementById(id);
+const state = { i: 0, scores: {}, picked: [] };
+
+function reset() {
+  state.i = 0; state.scores = {}; state.picked = [];
+  DATA.results.forEach(r => state.scores[r.id] = 0);
+  show('s-start');
+}
+function show(id) {
+  ['s-start','s-quiz','s-result'].forEach(s => {
+    const el = $(s);
+    el.style.display = s === id ? '' : 'none';
+    if (s === id) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function start() { state.i = 0; state.scores = {}; state.picked = []; DATA.results.forEach(r => state.scores[r.id] = 0); renderQ(); show('s-quiz'); }
+function renderQ() {
+  const q = DATA.questions[state.i];
+  $('q-no').textContent = state.i + 1;
+  $('q-remain').textContent = state.i === 0 ? '慢慢选，凭第一感觉' : '还剩 ' + (DATA.questions.length - state.i) + ' 题';
+  $('q-bar').style.width = (state.i / DATA.questions.length * 100) + '%';
+  $('q-title').textContent = q.q;
+  const box = $('q-opts'); box.innerHTML = '';
+  q.options.forEach((o, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = '<span class="k">' + 'ABCD'[idx] + '</span><span>' + o.t + '</span>';
+    b.addEventListener('click', () => pick(o.r), { once: true });
+    box.appendChild(b);
+  });
+}
+function pick(rid) {
+  state.scores[rid] = (state.scores[rid] || 0) + 1;
+  state.picked.push(rid);
+  $('q-bar').style.width = ((state.i + 1) / DATA.questions.length * 100) + '%';
+  state.i++;
+  if (state.i < DATA.questions.length) {
+    $('q-title').style.opacity = 0;
+    setTimeout(() => { $('q-title').style.opacity = 1; renderQ(); }, 90);
+  } else {
+    setTimeout(finish, 180);
+  }
+}
+function finish() {
+  let best = DATA.results[0], bestScore = -1;
+  DATA.results.forEach(r => { const s = state.scores[r.id] || 0; if (s > bestScore) { bestScore = s; best = r; } });
+  const idx = DATA.results.findIndex(r => r.id === best.id);
+  $('r-emoji').textContent = EMOJI[idx] || '✨';
+  $('r-name').textContent = best.name;
+  $('r-tag').textContent = best.tag || '';
+  $('r-desc').textContent = best.desc || '';
+  const base = (best.share || ('我的结果是「' + best.name + '」')) + '｜' + DATA.title;
+  const share = base + '，你也来测测：' + location.href.split('#')[0];
+  $('r-share').textContent = base;
+  $('r-share').dataset.text = share;
+  show('s-result');
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('on'), 1500);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('已复制，去粘贴给朋友吧'); return; } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制，去粘贴给朋友吧');
+  } catch (e) { toast('复制失败，请长按文案手动复制'); }
+}
+$('btn-start').addEventListener('click', start);
+$('btn-again').addEventListener('click', start);
+$('btn-all').addEventListener('click', () => { location.href = '../'; });
+$('btn-copy').addEventListener('click', () => copyText($('r-share').dataset.text || $('r-share').textContent));
+reset();
+</script>
+</body>
+</html>

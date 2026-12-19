@@ -1,0 +1,76 @@
+[
+ {
+  "slug": "money-talent",
+  "title": "测你的搞钱天赋",
+  "subtitle": "12 道题，看你天生靠什么搞钱",
+  "questions": 12,
+  "results": 8,
+  "emoji": [
+   "📡",
+   "📈",
+   "🤝",
+   "🛠️",
+   "🏄",
+   "🏦",
+   "🎬",
+   "🎯"
+  ],
+  "theme": "gold"
+ },
+ {
+  "slug": "worker-type",
+  "title": "测你是哪种打工人",
+  "subtitle": "12 道题，测出你的职场隐藏人设",
+  "questions": 12,
+  "results": 8,
+  "emoji": [
+   "🐟",
+   "📊",
+   "🐂",
+   "🧘",
+   "🫥",
+   "🔍",
+   "🔋",
+   "🏃"
+  ],
+  "theme": "blue"
+ },
+ {
+  "slug": "mental-battery",
+  "title": "测你的精神状态",
+  "subtitle": "12 道题，看看你今天的心理电量",
+  "questions": 12,
+  "results": 8,
+  "emoji": [
+   "😱",
+   "📱",
+   "🚀",
+   "🪫",
+   "🍃",
+   "🌙",
+   "🛡️",
+   "💬"
+  ],
+  "theme": "violet"
+ },
+ {
+  "slug": "crush-test",
+  "title": "测一测，TA 是不是也在偷偷喜欢你",
+  "subtitle": "凭你的心动细节，匹配 TA 的真实心意",
+  "questions": 12,
+  "results": 10,
+  "emoji": [
+   "💞",
+   "🤫",
+   "🫶",
+   "⏳",
+   "😎",
+   "🤝",
+   "🌗",
+   "🙂",
+   "📡",
+   "🕰️"
+  ],
+  "theme": "rose"
+ }
+]
